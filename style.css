@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: #09090b;
+  color: #f4f4f5;
+  padding: 32px 20px;
+  min-height: 100vh;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  margin-bottom: 32px;
+  color: #facc15;
+  letter-spacing: 2px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Board Layout */
+.board {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* Columns */
+.column {
+  background: #18181b;
+  padding: 18px;
+  border-radius: 16px;
+  width: 300px;
+  min-height: 440px;
+  border: 1px solid #27272a;
+  transition: border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.column:hover {
+  border-color: #facc1560;
+}
+
+.column h2 {
+  margin-bottom: 14px;
+  color: #a1a1aa;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Column header accent dot */
+.column h2::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #facc15;
+  flex-shrink: 0;
+}
+
+.column[data-status="inprogress"] h2::before {
+  background: #60a5fa; /* blue for in-progress */
+}
+
+.column[data-status="done"] h2::before {
+  background: #4ade80; /* green for done */
+}
+
+/* Tasks Container */
+.tasks {
+  min-height: 200px;
+  flex: 1;
+}
+
+/* Task Card */
+.task {
+  background: #27272a;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  cursor: grab;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  border: 1px solid #3f3f46;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #e4e4e7;
+}
+
+.task:hover {
+  border-color: #facc1580;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.task:active {
+  cursor: grabbing;
+}
+
+.task.dragging {
+  opacity: 0.45;
+  scale: 0.97;
+}
+
+/* Add Button */
+.add-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #facc15;
+  color: #09090b;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.add-btn:hover {
+  background: #eab308;
+  transform: scale(1.02);
+}
+
+.add-btn:active {
+  transform: scale(0.98);
+}
+
+/* Drop Highlight */
+.column.drag-over {
+  border: 2px dashed #facc15;
+  background: #1c1c1f;
+}
